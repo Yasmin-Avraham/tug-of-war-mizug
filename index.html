@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>משוך בחבל – פיצוח שאלות בגרות | מיזוג טקסטים 11241</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Rubik:wght@500;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- כותרת עליונה ובקרי מורה -->
+    <header class="top-header">
+      <div class="title-block">
+        <h1 class="app-title">משוך בחבל – פיצוח שאלות בגרות</h1>
+        <p class="app-subtitle">
+          מיזוג טקסטים · שלב 1: זיהוי הדרישה בשאלה (בגרות מותאמת 11241)
+        </p>
+      </div>
+
+      <div class="teacher-controls" role="toolbar" aria-label="כלי שליטה למורה">
+        <button
+          id="btn-switch-turn"
+          type="button"
+          class="control-btn"
+          title="החלף תור ידנית בין הקבוצות"
+        >
+          <span class="btn-icon" aria-hidden="true">⇄</span>
+          <span>החלף תור</span>
+        </button>
+
+        <button
+          id="btn-reset-game"
+          type="button"
+          class="control-btn"
+          title="התחל משחק חדש"
+        >
+          <span class="btn-icon" aria-hidden="true">↻</span>
+          <span>משחק חדש</span>
+        </button>
+
+        <button
+          id="btn-mute"
+          type="button"
+          class="control-btn control-btn--sound"
+          aria-pressed="false"
+          title="השתק או הפעל אפקטים קוליים"
+        >
+          <span id="mute-icon" class="btn-icon" aria-hidden="true">🔊</span>
+          <span id="mute-label">צליל פעיל</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- זירת משוך בחבל עליונה + מדי ניקוד -->
+    <section class="arena-card" aria-label="זירת המשחק וניקוד הקבוצות">
+      <div class="scoreboard-row">
+        <!-- קבוצת הכחולים (ימין) -->
+        <div
+          id="panel-blue"
+          class="team-panel team-panel--blue team-panel--active"
+          aria-live="polite"
+        >
+          <div class="team-header">
+            <div class="team-identity">
+              <span class="team-dot team-dot--blue" aria-hidden="true"></span>
+              <span class="team-name">קבוצת הכחולים</span>
+            </div>
+            <div class="team-score-badge">
+              <span id="score-blue" class="score-number">0</span>
+              <span class="score-max">/ 10</span>
+            </div>
+          </div>
+          <div
+            id="meter-blue"
+            class="score-meter score-meter--blue"
+            role="progressbar"
+            aria-label="ניקוד קבוצת הכחולים"
+            aria-valuemin="0"
+            aria-valuemax="10"
+            aria-valuenow="0"
+          ></div>
+        </div>
+
+        <!-- חיווי תור נוכחי במרכז -->
+        <div class="turn-center">
+          <div id="turn-pill" class="turn-pill turn-pill--blue" aria-live="polite">
+            <span class="turn-label">תור עכשיו:</span>
+            <strong id="turn-team-name">קבוצת הכחולים</strong>
+          </div>
+        </div>
+
+        <!-- קבוצת האדומים (שמאל) -->
+        <div
+          id="panel-red"
+          class="team-panel team-panel--red"
+          aria-live="polite"
+        >
+          <div class="team-header">
+            <div class="team-identity">
+              <span class="team-dot team-dot--red" aria-hidden="true"></span>
+              <span class="team-name">קבוצת האדומים</span>
+            </div>
+            <div class="team-score-badge">
+              <span id="score-red" class="score-number">0</span>
+              <span class="score-max">/ 10</span>
+            </div>
+          </div>
+          <div
+            id="meter-red"
+            class="score-meter score-meter--red"
+            role="progressbar"
+            aria-label="ניקוד קבוצת האדומים"
+            aria-valuemin="0"
+            aria-valuemax="10"
+            aria-valuenow="0"
+          ></div>
+        </div>
+      </div>
+
+      <!-- איור SVG מונפש של משוך בחבל (קבוצת האדומים בשמאל, קבוצת הכחולים בימין) -->
+      <div class="svg-stage" aria-hidden="true">
+        <svg
+          id="tug-svg"
+          viewBox="0 0 1000 170"
+          preserveAspectRatio="xMidYMid meet"
+          class="tug-svg"
+        >
+          <defs>
+            <!-- רקע שמיים רגוע מאוד -->
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F8FAFC" />
+              <stop offset="100%" stop-color="#F1F5F9" />
+            </linearGradient>
+            <!-- דשא/קרקע עדינה -->
+            <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E2ECE4" />
+              <stop offset="100%" stop-color="#D4E4D8" />
+            </linearGradient>
+            <!-- מרקם חבל -->
+            <pattern
+              id="ropePattern"
+              width="14"
+              height="10"
+              patternUnits="userSpaceOnUse"
+            >
+              <rect width="14" height="10" fill="#C89B63" />
+              <path
+                d="M0 10 L7 0 L11 0 L4 10 Z"
+                fill="#A87A43"
+                opacity="0.7"
+              />
+              <line x1="0" y1="1.5" x2="14" y2="1.5" stroke="#E0BA85" stroke-width="1.2" />
+            </pattern>
+          </defs>
+
+          <!-- רקע הזירה -->
+          <rect x="0" y="0" width="1000" height="134" rx="14" fill="url(#skyGrad)" />
+          <rect x="0" y="132" width="1000" height="38" rx="12" fill="url(#groundGrad)" />
+          <line x1="0" y1="132" x2="1000" y2="132" stroke="#C5D8CA" stroke-width="2" />
+
+          <!-- אזורי ניצחון רכים (שמאל = אדומים, ימין = כחולים) -->
+          <rect x="0" y="132" width="230" height="38" fill="#FEE2E2" opacity="0.6" />
+          <rect x="770" y="132" width="230" height="38" fill="#DBEAFE" opacity="0.6" />
+
+          <!-- קווי ניצחון (דגלונים בצדדים) -->
+          <g class="goal-marker-left">
+            <line x1="230" y1="115" x2="230" y2="168" stroke="#DC2626" stroke-width="3" stroke-dasharray="5 4" opacity="0.7" />
+            <circle cx="230" cy="112" r="5" fill="#DC2626" />
+            <text x="115" y="156" text-anchor="middle" fill="#B91C1C" font-size="14" font-weight="700" font-family="Heebo, sans-serif">
+              קו ניצחון · אדומים
+            </text>
+          </g>
+
+          <g class="goal-marker-right">
+            <line x1="770" y1="115" x2="770" y2="168" stroke="#2563EB" stroke-width="3" stroke-dasharray="5 4" opacity="0.7" />
+            <circle cx="770" cy="112" r="5" fill="#2563EB" />
+            <text x="885" y="156" text-anchor="middle" fill="#1D4ED8" font-size="14" font-weight="700" font-family="Heebo, sans-serif">
+              קו ניצחון · כחולים
+            </text>
+          </g>
+
+          <!-- קו אמצע הזירה -->
+          <line x1="500" y1="16" x2="500" y2="165" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="7 6" />
+          <rect x="472" y="142" width="56" height="22" rx="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+          <text x="500" y="157" text-anchor="middle" fill="#475569" font-size="13" font-weight="700" font-family="Heebo, sans-serif">
+            אמצע
+          </text>
+
+          <!-- קבוצה נעה: חבל + מטפחת אדומה + שתי קבוצות הדמויות -->
+          <g id="tug-movable-group" class="tug-movable-group">
+            <!-- החבל הראשי -->
+            <rect x="210" y="88" width="580" height="9" rx="4.5" fill="url(#ropePattern)" stroke="#8B6131" stroke-width="1.4" />
+            <!-- קצוות החבל -->
+            <circle cx="210" cy="92.5" r="5.5" fill="#A87A43" stroke="#785124" stroke-width="1.2" />
+            <circle cx="790" cy="92.5" r="5.5" fill="#A87A43" stroke="#785124" stroke-width="1.2" />
+
+            <!-- ===== קבוצת האדומים (צד שמאל, מושכים שמאלה) ===== -->
+            <g id="team-red-group" class="team-characters team-characters--red">
+              <!-- שחקן אדום 1 (אחורי שמאלי) -->
+              <g transform="translate(262, 0)">
+                <ellipse cx="0" cy="135" rx="22" ry="5" fill="#0F172A" opacity="0.1" />
+                <!-- רגליים -->
+                <path d="M-2 103 L-18 133" stroke="#7F1D1D" stroke-width="7.5" stroke-linecap="round" />
+                <path d="M8 103 L14 133" stroke="#991B1B" stroke-width="7.5" stroke-linecap="round" />
+                <!-- גוף נוטה אחורה שמאלה -->
+                <path d="M4 104 L-10 66" stroke="#DC2626" stroke-width="18" stroke-linecap="round" />
+                <!-- ראש -->
+                <circle cx="-15" cy="46" r="14" fill="#FDE2C8" stroke="#E2B48D" stroke-width="1.5" />
+                <!-- שיער -->
+                <path d="M-28 44 C-28 31 -7 29 -2 38 C-9 35 -20 38 -25 45 Z" fill="#334155" />
+                <!-- עין וחיוך נחוש -->
+                <circle cx="-8" cy="45" r="2" fill="#1E293B" />
+                <path d="M-11 52 Q-7 54 -4 51" fill="none" stroke="#1E293B" stroke-width="1.6" stroke-linecap="round" />
+                <!-- זרועות אוחזות בחבל -->
+                <path d="M-4 74 L22 91" stroke="#B91C1C" stroke-width="6.5" stroke-linecap="round" />
+                <circle cx="24" cy="92" r="4.8" fill="#FDE2C8" stroke="#B91C1C" stroke-width="1.2" />
+              </g>
+
+              <!-- שחקן אדום 2 (אמצעי) -->
+              <g transform="translate(328, 0)">
+                <ellipse cx="0" cy="135" rx="22" ry="5" fill="#0F172A" opacity="0.1" />
+                <path d="M-2 103 L-17 133" stroke="#7F1D1D" stroke-width="7.5" stroke-linecap="round" />
+                <path d="M8 103 L15 133" stroke="#991B1B" stroke-width="7.5" stroke-linecap="round" />
+                <path d="M4 104 L-9 64" stroke="#EF4444" stroke-width="18" stroke-linecap="round" />
+                <circle cx="-13" cy="44" r="14" fill="#F4C7A1" stroke="#D39D73" stroke-width="1.5" />
+                <!-- קוקו / שיער -->
+                <path d="M-27 42 C-26 28 -4 28 0 39 C-8 34 -18 36 -25 43 Z" fill="#451A03" />
+                <circle cx="-27" cy="43" r="5" fill="#451A03" />
+                <circle cx="-6" cy="43" r="2" fill="#1E293B" />
+                <path d="M-9 50 Q-5 52 -2 49" fill="none" stroke="#1E293B" stroke-width="1.6" stroke-linecap="round" />
+                <path d="M-3 73 L22 91" stroke="#DC2626" stroke-width="6.5" stroke-linecap="round" />
+                <circle cx="24" cy="92" r="4.8" fill="#F4C7A1" stroke="#DC2626" stroke-width="1.2" />
+              </g>
+
+              <!-- שחקן אדום 3 (קדמי קרוב למרכז) -->
+              <g transform="translate(394, 0)">
+                <ellipse cx="0" cy="135" rx="22" ry="5" fill="#0F172A" opacity="0.1" />
+                <path d="M-1 103 L-16 133" stroke="#7F1D1D" stroke-width="7.5" stroke-linecap="round" />
+                <path d="M9 103 L17 133" stroke="#991B1B" stroke-width="7.5" stroke-linecap="round" />
+                <path d="M5 104 L-8 66" stroke="#DC2626" stroke-width="18" stroke-linecap="round" />
+                <circle cx="-12" cy="46" r="14" fill="#FDE2C8" stroke="#E2B48D" stroke-width="1.5" />
+                <path d="M-26 43 C-24 30 -3 30 1 40 C-7 36 -17 37 -24 44 Z" fill="#1E293B" />
+                <circle cx="-5" cy="45" r="2" fill="#1E293B" />
+                <path d="M-8 52 Q-4 54 -1 51" fill="none" stroke="#1E293B" stroke-width="1.6" stroke-linecap="round" />
+                <path d="M-2 74 L24 91" stroke="#B91C1C" stroke-width="6.5" stroke-linecap="round" />
+                <circle cx="26" cy="92" r="4.8" fill="#FDE2C8" stroke="#B91C1C" stroke-width="1.2" />
+              </g>
+            </g>
+
+            <!-- ===== קבוצת הכחולים (צד ימין, מושכים ימינה) ===== -->
+            <g id="team-blue-group" class="team-characters team-characters--blue">
+              <!-- שחקן כחול 1 (קדמי קרוב למרכז) -->
+              <g transform="translate(606, 0)">
+                <ellipse cx="0" cy="135" rx="22" ry="5" fill="#0F172A" opacity="0.1" />
+                <path d="M1 103 L16 133" stroke="#1E3A8A" stroke-width="7.5" stroke-linecap="round" />
+                <path d="M-9 103 L-17 133" stroke="#1D4ED8" stroke-width="7.5" stroke-linecap="round" />
+                <path d="M-5 104 L8 66" stroke="#2563EB" stroke-width="18" stroke-linecap="round" />
+                <circle cx="12" cy="46" r="14" fill="#FDE2C8" stroke="#E2B48D" stroke-width="1.5" />
+                <path d="M26 43 C24 30 3 30 -1 40 C7 36 17 37 24 44 Z" fill="#1E293B" />
+                <circle cx="5" cy="45" r="2" fill="#1E293B" />
+                <path d="M8 52 Q4 54 1 51" fill="none" stroke="#1E293B" stroke-width="1.6" stroke-linecap="round" />
+                <path d="M2 74 L-24 91" stroke="#1D4ED8" stroke-width="6.5" stroke-linecap="round" />
+                <circle cx="-26" cy="92" r="4.8" fill="#FDE2C8" stroke="#1D4ED8" stroke-width="1.2" />
+              </g>
+
+              <!-- שחקן כחול 2 (אמצעי) -->
+              <g transform="translate(672, 0)">
+                <ellipse cx="0" cy="135" rx="22" ry="5" fill="#0F172A" opacity="0.1" />
+                <path d="M2 103 L17 133" stroke="#1E3A8A" stroke-width="7.5" stroke-linecap="round" />
+                <path d="M-8 103 L-15 133" stroke="#1D4ED8" stroke-width="7.5" stroke-linecap="round" />
+                <path d="M-4 104 L9 64" stroke="#3B82F6" stroke-width="18" stroke-linecap="round" />
+                <circle cx="13" cy="44" r="14" fill="#F4C7A1" stroke="#D39D73" stroke-width="1.5" />
+                <path d="M27 42 C26 28 4 28 0 39 C8 34 18 36 25 43 Z" fill="#451A03" />
+                <circle cx="27" cy="43" r="5" fill="#451A03" />
+                <circle cx="6" cy="43" r="2" fill="#1E293B" />
+                <path d="M9 50 Q5 52 2 49" fill="none" stroke="#1E293B" stroke-width="1.6" stroke-linecap="round" />
+                <path d="M3 73 L-22 91" stroke="#2563EB" stroke-width="6.5" stroke-linecap="round" />
+                <circle cx="-24" cy="92" r="4.8" fill="#F4C7A1" stroke="#2563EB" stroke-width="1.2" />
+              </g>
+
+              <!-- שחקן כחול 3 (אחורי ימני) -->
+              <g transform="translate(738, 0)">
+                <ellipse cx="0" cy="135" rx="22" ry="5" fill="#0F172A" opacity="0.1" />
+                <path d="M2 103 L18 133" stroke="#1E3A8A" stroke-width="7.5" stroke-linecap="round" />
+                <path d="M-8 103 L-14 133" stroke="#1D4ED8" stroke-width="7.5" stroke-linecap="round" />
+                <path d="M-4 104 L10 66" stroke="#2563EB" stroke-width="18" stroke-linecap="round" />
+                <circle cx="15" cy="46" r="14" fill="#FDE2C8" stroke="#E2B48D" stroke-width="1.5" />
+                <path d="M28 44 C28 31 7 29 2 38 C9 35 20 38 25 45 Z" fill="#334155" />
+                <circle cx="8" cy="45" r="2" fill="#1E293B" />
+                <path d="M11 52 Q7 54 4 51" fill="none" stroke="#1E293B" stroke-width="1.6" stroke-linecap="round" />
+                <path d="M4 74 L-22 91" stroke="#1D4ED8" stroke-width="6.5" stroke-linecap="round" />
+                <circle cx="-24" cy="92" r="4.8" fill="#FDE2C8" stroke="#1D4ED8" stroke-width="1.2" />
+              </g>
+            </g>
+
+            <!-- המטפחת האדומה במרכז החבל -->
+            <g id="center-scarf" class="center-scarf">
+              <!-- שתי לשוניות המטפחת -->
+              <path
+                d="M497 96 L484 128 L498 122 L500 97 Z"
+                fill="#DC2626"
+                stroke="#991B1B"
+                stroke-width="1.4"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M503 96 L517 126 L502 121 L500 97 Z"
+                fill="#EF4444"
+                stroke="#991B1B"
+                stroke-width="1.4"
+                stroke-linejoin="round"
+              />
+              <!-- קשר המטפחת סביב החבל -->
+              <rect
+                x="492"
+                y="84"
+                width="16"
+                height="16"
+                rx="5"
+                fill="#DC2626"
+                stroke="#991B1B"
+                stroke-width="1.8"
+              />
+              <circle cx="500" cy="92" r="3" fill="#FCA5A5" opacity="0.7" />
+            </g>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- אזור המשחק המרכזי -->
+    <main class="play-card" aria-live="polite">
+      <!-- שלב 1: בחירת רמת קושי -->
+      <section id="difficulty-view" class="difficulty-view">
+        <div class="difficulty-header">
+          <span id="difficulty-turn-badge" class="turn-chip turn-chip--blue">
+            תור קבוצת הכחולים
+          </span>
+          <h2 class="section-heading">בחרו רמת קושי לשאלה הבאה:</h2>
+        </div>
+
+        <div class="difficulty-grid">
+          <button
+            id="btn-choose-easy"
+            type="button"
+            class="difficulty-card difficulty-card--easy"
+          >
+            <div class="difficulty-card-top">
+              <span class="difficulty-badge difficulty-badge--easy">1 נקודה</span>
+              <span id="remaining-easy" class="remaining-tag">6 שאלות</span>
+            </div>
+            <h3 class="difficulty-title">שאלה קלה</h3>
+            <p class="difficulty-desc">שאלות כללים ופיצוח קצר</p>
+            <span class="difficulty-cta">בחרו שאלה קלה ←</span>
+          </button>
+
+          <button
+            id="btn-choose-medium"
+            type="button"
+            class="difficulty-card difficulty-card--medium"
+          >
+            <div class="difficulty-card-top">
+              <span class="difficulty-badge difficulty-badge--medium">2 נקודות</span>
+              <span id="remaining-medium" class="remaining-tag">6 שאלות</span>
+            </div>
+            <h3 class="difficulty-title">שאלה בינונית</h3>
+            <p class="difficulty-desc">שאלות בגרות מלאות ומקוריות</p>
+            <span class="difficulty-cta">בחרו שאלה בינונית ←</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- שלב 2: הצגת השאלה והתשובות -->
+      <section id="question-view" class="question-view hidden">
+        <div class="question-meta-bar">
+          <div class="question-meta-tags">
+            <span id="question-level-badge" class="difficulty-badge"></span>
+            <span id="question-team-badge" class="turn-chip"></span>
+          </div>
+
+          <button
+            id="btn-back-to-levels"
+            type="button"
+            class="ghost-btn"
+          >
+            חזרה לבחירת רמה
+          </button>
+        </div>
+
+        <!-- מסגרת טקסט שאלת הבגרות (מוצגת בשאלות עם קטע בגרות / משפט לסימון) -->
+        <div id="question-passage-wrap" class="passage-box hidden">
+          <div class="passage-label">קטע שאלת הבגרות:</div>
+          <p id="question-passage" class="passage-text"></p>
+
+          <!-- מקרא הסימונים החזותיים (נחשף יחד עם הסימון) -->
+          <div id="annotation-legend" class="annotation-legend hidden" aria-label="מקרא סימונים">
+            <div id="legend-marker1" class="legend-item">
+              <span class="legend-swatch swatch-marker1">דרישה 1</span>
+              <span>מה לחפש בטקסט (ראשון)</span>
+            </div>
+            <div id="legend-marker2" class="legend-item">
+              <span class="legend-swatch swatch-marker2">דרישה 2</span>
+              <span>מה לחפש בטקסט (שני)</span>
+            </div>
+            <div id="legend-circle" class="legend-item">
+              <span class="legend-swatch swatch-circle">מאמרים</span>
+              <span>אילו מאמרים לקרוא</span>
+            </div>
+            <div id="legend-underline" class="legend-item">
+              <span class="legend-swatch swatch-underline">100–200 מילים</span>
+              <span>היקף המילים הנדרש</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- השאלה עצמה -->
+        <h2 id="question-prompt" class="question-prompt"></h2>
+
+        <!-- 4 אפשרויות תשובה -->
+        <div id="options-grid" class="options-grid" role="group" aria-label="אפשרויות תשובה"></div>
+
+        <!-- משוב וכפתורי המשך למורה -->
+        <div id="feedback-bar" class="feedback-bar hidden" aria-live="polite">
+          <div id="feedback-message" class="feedback-message"></div>
+
+          <div class="feedback-actions">
+            <button
+              id="btn-toggle-highlights"
+              type="button"
+              class="action-btn action-btn--highlight hidden"
+              aria-pressed="false"
+            >
+              <span aria-hidden="true">🖍️</span>
+              <span id="highlight-btn-text">הצג סימון חזותי בשאלה</span>
+            </button>
+
+            <button
+              id="btn-next-turn"
+              type="button"
+              class="action-btn action-btn--primary"
+            >
+              לתור הבא ←
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- מסך ניצחון חגיגי עם קונפטי -->
+  <div
+    id="victory-modal"
+    class="victory-modal hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="victory-title"
+  >
+    <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+    <div class="victory-card">
+      <div class="victory-trophy" aria-hidden="true">🏆</div>
+      <h2 id="victory-title" class="victory-title">קבוצת הכחולים ניצחה!</h2>
+      <p class="victory-subtitle">
+        כל הכבוד לשתי הקבוצות על עבודה נהדרת בפיצוח שאלות הבגרות!
+      </p>
+
+      <div class="victory-scores">
+        <div class="victory-score-pill victory-score-pill--blue">
+          <span>קבוצת הכחולים</span>
+          <strong id="final-score-blue">10</strong>
+        </div>
+        <div class="victory-score-pill victory-score-pill--red">
+          <span>קבוצת האדומים</span>
+          <strong id="final-score-red">0</strong>
+        </div>
+      </div>
+
+      <div class="victory-actions">
+        <button id="btn-victory-new-game" type="button" class="action-btn action-btn--primary action-btn--large">
+          משחק חדש
+        </button>
+        <button id="btn-victory-inspect" type="button" class="ghost-btn">
+          צפייה בשאלה האחרונה
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- קבצי סקריפט מודולריים (עובדים גם ב-GitHub Pages וגם בפתיחה ישירה) -->
+  <script defer src="questionsData.js"></script>
+  <script defer src="soundEffects.js"></script>
+  <script defer src="game.js"></script>
+</body>
+</html>

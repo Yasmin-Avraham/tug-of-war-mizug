@@ -1,0 +1,1061 @@
+/* ==========================================================================
+   משוך בחבל – פיצוח שאלות בגרות (מיזוג טקסטים 11241)
+   עיצוב רגוע, מרווח וקריא מרחוק לכיתת חינוך מיוחד (RTL מלא)
+   ========================================================================== */
+
+:root {
+  --bg-page: #f3f6fa;
+  --bg-card: #ffffff;
+  --bg-passage: #fffdf7;
+  --border-soft: #dce4ee;
+  --border-strong: #c2cfdf;
+
+  --text-main: #1e293b;
+  --text-muted: #475569;
+
+  --blue-main: #2563eb;
+  --blue-dark: #1d4ed8;
+  --blue-soft: #eff6ff;
+  --blue-border: #93c5fd;
+
+  --red-main: #dc2626;
+  --red-dark: #b91c1c;
+  --red-soft: #fef2f2;
+  --red-border: #fca5a5;
+
+  --green-main: #15803d;
+  --green-soft: #dcfce7;
+  --green-border: #86efac;
+
+  --amber-main: #b45309;
+  --amber-soft: #fef3c7;
+  --amber-border: #fcd34d;
+
+  /* צבעי סימון חזותי כיתתי */
+  --hl-yellow: #fef08a;
+  --hl-sky: #bae6fd;
+  --hl-circle-border: #6d28d9;
+  --hl-circle-bg: #f5f3ff;
+  --hl-underline: #ea580c;
+
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.06);
+  --shadow-hover: 0 10px 24px rgba(15, 23, 42, 0.1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Heebo", "Rubik", "Segoe UI", Arial, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.app-shell {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ---------- כותרת עליונה ובקרי מורה ---------- */
+.top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.app-title {
+  margin: 0;
+  font-family: "Rubik", "Heebo", sans-serif;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.01em;
+}
+
+.app-subtitle {
+  margin: 0;
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.teacher-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.control-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border-soft);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.control-btn:hover {
+  background-color: #f8fafc;
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.control-btn:focus-visible,
+.difficulty-card:focus-visible,
+.option-btn:focus-visible,
+.action-btn:focus-visible,
+.ghost-btn:focus-visible {
+  outline: 4px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.control-btn--muted {
+  background-color: #f1f5f9;
+  color: var(--text-muted);
+}
+
+.btn-icon {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+/* ---------- זירת משוך בחבל וניקוד ---------- */
+.arena-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 16px 20px 14px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.scoreboard-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.team-panel {
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-soft);
+  background: #fafcff;
+  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.team-panel--blue.team-panel--active {
+  background: var(--blue-soft);
+  border-color: var(--blue-main);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+.team-panel--red.team-panel--active {
+  background: var(--red-soft);
+  border-color: var(--red-main);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+}
+
+.team-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.team-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.team-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+.team-dot--blue {
+  background-color: var(--blue-main);
+}
+
+.team-dot--red {
+  background-color: var(--red-main);
+}
+
+.team-name {
+  font-family: "Rubik", "Heebo", sans-serif;
+  font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+  font-weight: 800;
+}
+
+.team-panel--blue .team-name {
+  color: var(--blue-dark);
+}
+
+.team-panel--red .team-name {
+  color: var(--red-dark);
+}
+
+.team-score-badge {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  background: #ffffff;
+  border: 2px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 2px 12px;
+}
+
+.score-number {
+  font-family: "Rubik", "Heebo", sans-serif;
+  font-size: clamp(1.5rem, 2vw, 1.9rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.team-panel--blue .score-number {
+  color: var(--blue-main);
+}
+
+.team-panel--red .score-number {
+  color: var(--red-main);
+}
+
+.score-max {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* מד ניקוד חזותי של 10 שלבים */
+.score-meter {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 5px;
+}
+
+.meter-segment {
+  height: 14px;
+  border-radius: 6px;
+  background-color: #e2e8f0;
+  transition: background-color 0.35s ease, transform 0.35s ease;
+}
+
+.score-meter--blue .meter-segment--filled {
+  background-color: var(--blue-main);
+}
+
+.score-meter--red {
+  direction: ltr;
+}
+
+.score-meter--red .meter-segment--filled {
+  background-color: var(--red-main);
+}
+
+.meter-segment--just-filled {
+  transform: scaleY(1.22);
+}
+
+/* חיווי התור במרכז */
+.turn-center {
+  display: flex;
+  justify-content: center;
+}
+
+.turn-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px 22px;
+  border-radius: 16px;
+  border: 2.5px solid transparent;
+  min-width: 190px;
+  transition: all 0.25s ease;
+}
+
+.turn-pill--blue {
+  background-color: var(--blue-soft);
+  border-color: var(--blue-main);
+  color: var(--blue-dark);
+}
+
+.turn-pill--red {
+  background-color: var(--red-soft);
+  border-color: var(--red-main);
+  color: var(--red-dark);
+}
+
+.turn-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.turn-pill strong {
+  font-family: "Rubik", "Heebo", sans-serif;
+  font-size: clamp(1.15rem, 1.5vw, 1.35rem);
+  font-weight: 800;
+}
+
+/* במת SVG */
+.svg-stage {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.tug-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 175px;
+}
+
+.tug-movable-group {
+  transition: transform 0.85s cubic-bezier(0.34, 1.4, 0.64, 1);
+  will-change: transform;
+}
+
+.team-characters {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.team-characters--blue.heave-pull {
+  animation: heaveRight 0.55s ease-in-out;
+}
+
+.team-characters--red.heave-pull {
+  animation: heaveLeft 0.55s ease-in-out;
+}
+
+@keyframes heaveRight {
+  0% { transform: rotate(0deg) translateX(0); }
+  35% { transform: rotate(4deg) translateX(6px); }
+  70% { transform: rotate(-1.5deg) translateX(2px); }
+  100% { transform: rotate(0deg) translateX(0); }
+}
+
+@keyframes heaveLeft {
+  0% { transform: rotate(0deg) translateX(0); }
+  35% { transform: rotate(-4deg) translateX(-6px); }
+  70% { transform: rotate(1.5deg) translateX(-2px); }
+  100% { transform: rotate(0deg) translateX(0); }
+}
+
+/* ---------- אזור המשחק המרכזי ---------- */
+.play-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: clamp(22px, 3vw, 34px);
+  box-shadow: var(--shadow-card);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* בחירת רמת קושי */
+.difficulty-view {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.difficulty-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.turn-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 18px;
+  border-radius: 9999px;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.turn-chip--blue {
+  background-color: var(--blue-soft);
+  color: var(--blue-dark);
+  border: 2px solid var(--blue-border);
+}
+
+.turn-chip--red {
+  background-color: var(--red-soft);
+  color: var(--red-dark);
+  border: 2px solid var(--red-border);
+}
+
+.section-heading {
+  margin: 0;
+  font-family: "Rubik", "Heebo", sans-serif;
+  font-size: clamp(1.65rem, 2.4vw, 2.15rem);
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.difficulty-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.difficulty-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: right;
+  gap: 12px;
+  padding: 28px 30px;
+  border-radius: 18px;
+  border: 3px solid var(--border-soft);
+  background: #ffffff;
+  color: var(--text-main);
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.difficulty-card--easy {
+  border-color: #a7f3d0;
+  background: linear-gradient(180deg, #ffffff 0%, #f4fdf8 100%);
+}
+
+.difficulty-card--easy:hover {
+  border-color: #10b981;
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.difficulty-card--medium {
+  border-color: #c7d2fe;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f7ff 100%);
+}
+
+.difficulty-card--medium:hover {
+  border-color: #4f46e5;
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.difficulty-card-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.difficulty-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.difficulty-badge--easy {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.difficulty-badge--medium {
+  background-color: #e0e7ff;
+  color: #3730a3;
+}
+
+.remaining-tag {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.difficulty-title {
+  margin: 4px 0 0;
+  font-family: "Rubik", "Heebo", sans-serif;
+  font-size: clamp(1.75rem, 2.3vw, 2.15rem);
+  font-weight: 800;
+}
+
+.difficulty-desc {
+  margin: 0;
+  font-size: clamp(1.25rem, 1.6vw, 1.45rem);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.difficulty-cta {
+  margin-top: 8px;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.difficulty-card--easy .difficulty-cta {
+  color: #047857;
+}
+
+.difficulty-card--medium .difficulty-cta {
+  color: #4338ca;
+}
+
+/* ---------- תצוגת שאלה ותשובות ---------- */
+.question-view {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.question-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.question-meta-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ghost-btn {
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border-soft);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ghost-btn:hover {
+  background-color: #f1f5f9;
+  color: var(--text-main);
+  border-color: var(--border-strong);
+}
+
+/* מסגרת קטע שאלת הבגרות */
+.passage-box {
+  background-color: var(--bg-passage);
+  border: 2px solid #e7dfc8;
+  border-right: 6px solid #94a3b8;
+  border-radius: var(--radius-md);
+  padding: 20px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.passage-label {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.passage-text {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.05vw, 1.95rem); /* 24px - 31px */
+  font-weight: 500;
+  line-height: 1.95;
+  color: var(--text-main);
+}
+
+/* סימונים חזותיים על גבי השאלה */
+.hl-marker1 {
+  background-color: var(--hl-yellow);
+  padding: 2px 6px;
+  border-radius: 6px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  font-weight: 700;
+  animation: highlightReveal 0.35s ease;
+}
+
+.hl-marker2 {
+  background-color: var(--hl-sky);
+  padding: 2px 6px;
+  border-radius: 6px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  font-weight: 700;
+  animation: highlightReveal 0.35s ease;
+}
+
+.hl-circle {
+  display: inline-block;
+  border: 3.5px solid var(--hl-circle-border);
+  background-color: var(--hl-circle-bg);
+  border-radius: 9999px;
+  padding: 0 12px;
+  margin: 0 2px;
+  font-weight: 800;
+  line-height: 1.45;
+  animation: highlightReveal 0.35s ease;
+}
+
+.hl-underline {
+  text-decoration: underline;
+  text-decoration-color: var(--hl-underline);
+  text-decoration-thickness: 5px;
+  text-underline-offset: 6px;
+  font-weight: 800;
+  animation: highlightReveal 0.35s ease;
+}
+
+@keyframes highlightReveal {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* מקרא הסימונים החזותיים */
+.annotation-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+  padding-top: 12px;
+  border-top: 1.5px dashed #cbd5e1;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-swatch {
+  display: inline-block;
+  color: var(--text-main);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.swatch-marker1 {
+  background: var(--hl-yellow);
+  padding: 2px 10px;
+  border-radius: 6px;
+}
+
+.swatch-marker2 {
+  background: var(--hl-sky);
+  padding: 2px 10px;
+  border-radius: 6px;
+}
+
+.swatch-circle {
+  border: 3px solid var(--hl-circle-border);
+  background: var(--hl-circle-bg);
+  border-radius: 9999px;
+  padding: 1px 11px;
+}
+
+.swatch-underline {
+  text-decoration: underline;
+  text-decoration-color: var(--hl-underline);
+  text-decoration-thickness: 4px;
+  text-underline-offset: 4px;
+}
+
+/* כותרת השאלה הראשית */
+.question-prompt {
+  margin: 0;
+  font-family: "Rubik", "Heebo", sans-serif;
+  font-size: clamp(1.6rem, 2.25vw, 2.05rem); /* 25.6px - 32.8px */
+  font-weight: 800;
+  line-height: 1.45;
+  color: var(--text-main);
+}
+
+/* גריד 4 אפשרויות תשובה */
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.option-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  padding: 18px 22px;
+  border-radius: 16px;
+  border: 2.5px solid var(--border-soft);
+  background-color: #ffffff;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: clamp(1.5rem, 1.8vw, 1.75rem); /* 24px - 28px */
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: right;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.option-btn:hover:not(:disabled) {
+  border-color: #60a5fa;
+  background-color: #f8fbff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.08);
+}
+
+.option-btn:disabled {
+  cursor: default;
+}
+
+.option-letter {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background-color: #eff6ff;
+  border: 2px solid #bfdbfe;
+  color: #1e40af;
+  font-family: "Rubik", "Heebo", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.option-text {
+  flex: 1;
+}
+
+/* מצבי תשובה לאחר בחירה */
+.option-btn--correct {
+  border-color: var(--green-main);
+  background-color: var(--green-soft);
+  color: #14532d;
+}
+
+.option-btn--correct .option-letter {
+  background-color: var(--green-main);
+  border-color: var(--green-main);
+  color: #ffffff;
+}
+
+.option-btn--wrong {
+  border-color: #f59e0b;
+  background-color: var(--amber-soft);
+  color: #78350f;
+}
+
+.option-btn--wrong .option-letter {
+  background-color: #d97706;
+  border-color: #d97706;
+  color: #ffffff;
+}
+
+.option-btn--dimmed {
+  opacity: 0.55;
+}
+
+/* פס משוב ופעולות מורה */
+.feedback-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 18px 22px;
+  border-radius: 16px;
+  border: 2px solid var(--border-soft);
+  background-color: #f8fafc;
+}
+
+.feedback-bar--correct {
+  background-color: #f0fdf4;
+  border-color: var(--green-border);
+}
+
+.feedback-bar--wrong {
+  background-color: #fffbeb;
+  border-color: var(--amber-border);
+}
+
+.feedback-message {
+  font-size: clamp(1.3rem, 1.65vw, 1.55rem);
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.feedback-bar--correct .feedback-message {
+  color: #166534;
+}
+
+.feedback-bar--wrong .feedback-message {
+  color: #92400e;
+}
+
+.feedback-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 24px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  font-family: "Rubik", "Heebo", sans-serif;
+  font-size: clamp(1.15rem, 1.4vw, 1.3rem);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+}
+
+.action-btn--primary {
+  background-color: var(--blue-main);
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.22);
+}
+
+.action-btn--primary:hover {
+  background-color: var(--blue-dark);
+}
+
+.action-btn--highlight {
+  background-color: #fef9c3;
+  border-color: #eab308;
+  color: #713f12;
+}
+
+.action-btn--highlight:hover {
+  background-color: #fef08a;
+}
+
+.action-btn--highlight[aria-pressed="true"] {
+  background-color: #fde047;
+  border-color: #ca8a04;
+}
+
+.action-btn--large {
+  padding: 16px 36px;
+  font-size: 1.45rem;
+}
+
+/* ---------- מסך ניצחון חגיגי ---------- */
+.victory-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: rgba(15, 23, 42, 0.52);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.victory-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 600px;
+  background: #ffffff;
+  border-radius: 26px;
+  border: 3px solid var(--border-soft);
+  padding: 36px 34px;
+  text-align: center;
+  box-shadow: 0 24px 54px rgba(15, 23, 42, 0.24);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.victory-trophy {
+  font-size: 4.2rem;
+  line-height: 1;
+}
+
+.victory-title {
+  margin: 0;
+  font-family: "Rubik", "Heebo", sans-serif;
+  font-size: clamp(2rem, 3.2vw, 2.6rem);
+  font-weight: 800;
+}
+
+.victory-title--blue {
+  color: var(--blue-dark);
+}
+
+.victory-title--red {
+  color: var(--red-dark);
+}
+
+.victory-subtitle {
+  margin: 0;
+  font-size: 1.35rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.victory-scores {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 6px 0 8px;
+  width: 100%;
+}
+
+.victory-score-pill {
+  flex: 1;
+  max-width: 220px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.victory-score-pill strong {
+  font-family: "Rubik", "Heebo", sans-serif;
+  font-size: 2.2rem;
+  line-height: 1.1;
+}
+
+.victory-score-pill--blue {
+  background: var(--blue-soft);
+  color: var(--blue-dark);
+  border: 2px solid var(--blue-border);
+}
+
+.victory-score-pill--red {
+  background: var(--red-soft);
+  color: var(--red-dark);
+  border: 2px solid var(--red-border);
+}
+
+.victory-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+/* ---------- התאמה למסכים בינוניים וקטנים ---------- */
+@media (max-width: 920px) {
+  .scoreboard-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .turn-center {
+    order: -1;
+  }
+
+  .difficulty-grid,
+  .options-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tug-movable-group,
+  .option-btn,
+  .difficulty-card,
+  .action-btn,
+  .meter-segment {
+    transition: none;
+  }
+
+  .team-characters--blue.heave-pull,
+  .team-characters--red.heave-pull {
+    animation: none;
+  }
+}
