@@ -123,214 +123,35 @@
         </div>
       </div>
 
-      <!-- איור SVG מונפש של משוך בחבל (קבוצת האדומים בשמאל, קבוצת הכחולים בימין) -->
-      <div class="svg-stage" aria-hidden="true">
-        <svg
-          id="tug-svg"
-          viewBox="0 0 1000 170"
-          preserveAspectRatio="xMidYMid meet"
-          class="tug-svg"
-        >
-          <defs>
-            <!-- רקע שמיים רגוע מאוד -->
-            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#F8FAFC" />
-              <stop offset="100%" stop-color="#F1F5F9" />
-            </linearGradient>
-            <!-- דשא/קרקע עדינה -->
-            <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#E2ECE4" />
-              <stop offset="100%" stop-color="#D4E4D8" />
-            </linearGradient>
-            <!-- מרקם חבל -->
-            <pattern
-              id="ropePattern"
-              width="14"
-              height="10"
-              patternUnits="userSpaceOnUse"
-            >
-              <rect width="14" height="10" fill="#C89B63" />
-              <path
-                d="M0 10 L7 0 L11 0 L4 10 Z"
-                fill="#A87A43"
-                opacity="0.7"
-              />
-              <line x1="0" y1="1.5" x2="14" y2="1.5" stroke="#E0BA85" stroke-width="1.2" />
-            </pattern>
-          </defs>
+      <!-- זירת משוך בחבל מונפשת עם איור ריאליסטי של תלמידי תיכון (אדומים בשמאל, כחולים בימין) -->
+      <div class="tug-stage" aria-label="איור מונפש של קבוצת האדומים מול קבוצת הכחולים במשיכת חבל">
+        <!-- שכבת רקע של הזירה: קו אמצע ואזורי ניצחון -->
+        <div class="tug-ground" aria-hidden="true">
+          <div class="tug-zone tug-zone--red">
+            <span class="tug-zone-label">קו ניצחון · אדומים</span>
+          </div>
+          <div class="tug-zone tug-zone--center">
+            <span class="tug-center-badge">אמצע</span>
+          </div>
+          <div class="tug-zone tug-zone--blue">
+            <span class="tug-zone-label">קו ניצחון · כחולים</span>
+          </div>
+        </div>
 
-          <!-- רקע הזירה -->
-          <rect x="0" y="0" width="1000" height="134" rx="14" fill="url(#skyGrad)" />
-          <rect x="0" y="132" width="1000" height="38" rx="12" fill="url(#groundGrad)" />
-          <line x1="0" y1="132" x2="1000" y2="132" stroke="#C5D8CA" stroke-width="2" />
+        <div class="tug-line tug-line--red" aria-hidden="true"></div>
+        <div class="tug-line tug-line--center" aria-hidden="true"></div>
+        <div class="tug-line tug-line--blue" aria-hidden="true"></div>
 
-          <!-- אזורי ניצחון רכים (שמאל = אדומים, ימין = כחולים) -->
-          <rect x="0" y="132" width="230" height="38" fill="#FEE2E2" opacity="0.6" />
-          <rect x="770" y="132" width="230" height="38" fill="#DBEAFE" opacity="0.6" />
-
-          <!-- קווי ניצחון (דגלונים בצדדים) -->
-          <g class="goal-marker-left">
-            <line x1="230" y1="115" x2="230" y2="168" stroke="#DC2626" stroke-width="3" stroke-dasharray="5 4" opacity="0.7" />
-            <circle cx="230" cy="112" r="5" fill="#DC2626" />
-            <text x="115" y="156" text-anchor="middle" fill="#B91C1C" font-size="14" font-weight="700" font-family="Heebo, sans-serif">
-              קו ניצחון · אדומים
-            </text>
-          </g>
-
-          <g class="goal-marker-right">
-            <line x1="770" y1="115" x2="770" y2="168" stroke="#2563EB" stroke-width="3" stroke-dasharray="5 4" opacity="0.7" />
-            <circle cx="770" cy="112" r="5" fill="#2563EB" />
-            <text x="885" y="156" text-anchor="middle" fill="#1D4ED8" font-size="14" font-weight="700" font-family="Heebo, sans-serif">
-              קו ניצחון · כחולים
-            </text>
-          </g>
-
-          <!-- קו אמצע הזירה -->
-          <line x1="500" y1="16" x2="500" y2="165" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="7 6" />
-          <rect x="472" y="142" width="56" height="22" rx="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
-          <text x="500" y="157" text-anchor="middle" fill="#475569" font-size="13" font-weight="700" font-family="Heebo, sans-serif">
-            אמצע
-          </text>
-
-          <!-- קבוצה נעה: חבל + מטפחת אדומה + שתי קבוצות הדמויות -->
-          <g id="tug-movable-group" class="tug-movable-group">
-            <!-- החבל הראשי -->
-            <rect x="210" y="88" width="580" height="9" rx="4.5" fill="url(#ropePattern)" stroke="#8B6131" stroke-width="1.4" />
-            <!-- קצוות החבל -->
-            <circle cx="210" cy="92.5" r="5.5" fill="#A87A43" stroke="#785124" stroke-width="1.2" />
-            <circle cx="790" cy="92.5" r="5.5" fill="#A87A43" stroke="#785124" stroke-width="1.2" />
-
-            <!-- ===== קבוצת האדומים (צד שמאל, מושכים שמאלה) ===== -->
-            <g id="team-red-group" class="team-characters team-characters--red">
-              <!-- שחקן אדום 1 (אחורי שמאלי) -->
-              <g transform="translate(262, 0)">
-                <ellipse cx="0" cy="135" rx="22" ry="5" fill="#0F172A" opacity="0.1" />
-                <!-- רגליים -->
-                <path d="M-2 103 L-18 133" stroke="#7F1D1D" stroke-width="7.5" stroke-linecap="round" />
-                <path d="M8 103 L14 133" stroke="#991B1B" stroke-width="7.5" stroke-linecap="round" />
-                <!-- גוף נוטה אחורה שמאלה -->
-                <path d="M4 104 L-10 66" stroke="#DC2626" stroke-width="18" stroke-linecap="round" />
-                <!-- ראש -->
-                <circle cx="-15" cy="46" r="14" fill="#FDE2C8" stroke="#E2B48D" stroke-width="1.5" />
-                <!-- שיער -->
-                <path d="M-28 44 C-28 31 -7 29 -2 38 C-9 35 -20 38 -25 45 Z" fill="#334155" />
-                <!-- עין וחיוך נחוש -->
-                <circle cx="-8" cy="45" r="2" fill="#1E293B" />
-                <path d="M-11 52 Q-7 54 -4 51" fill="none" stroke="#1E293B" stroke-width="1.6" stroke-linecap="round" />
-                <!-- זרועות אוחזות בחבל -->
-                <path d="M-4 74 L22 91" stroke="#B91C1C" stroke-width="6.5" stroke-linecap="round" />
-                <circle cx="24" cy="92" r="4.8" fill="#FDE2C8" stroke="#B91C1C" stroke-width="1.2" />
-              </g>
-
-              <!-- שחקן אדום 2 (אמצעי) -->
-              <g transform="translate(328, 0)">
-                <ellipse cx="0" cy="135" rx="22" ry="5" fill="#0F172A" opacity="0.1" />
-                <path d="M-2 103 L-17 133" stroke="#7F1D1D" stroke-width="7.5" stroke-linecap="round" />
-                <path d="M8 103 L15 133" stroke="#991B1B" stroke-width="7.5" stroke-linecap="round" />
-                <path d="M4 104 L-9 64" stroke="#EF4444" stroke-width="18" stroke-linecap="round" />
-                <circle cx="-13" cy="44" r="14" fill="#F4C7A1" stroke="#D39D73" stroke-width="1.5" />
-                <!-- קוקו / שיער -->
-                <path d="M-27 42 C-26 28 -4 28 0 39 C-8 34 -18 36 -25 43 Z" fill="#451A03" />
-                <circle cx="-27" cy="43" r="5" fill="#451A03" />
-                <circle cx="-6" cy="43" r="2" fill="#1E293B" />
-                <path d="M-9 50 Q-5 52 -2 49" fill="none" stroke="#1E293B" stroke-width="1.6" stroke-linecap="round" />
-                <path d="M-3 73 L22 91" stroke="#DC2626" stroke-width="6.5" stroke-linecap="round" />
-                <circle cx="24" cy="92" r="4.8" fill="#F4C7A1" stroke="#DC2626" stroke-width="1.2" />
-              </g>
-
-              <!-- שחקן אדום 3 (קדמי קרוב למרכז) -->
-              <g transform="translate(394, 0)">
-                <ellipse cx="0" cy="135" rx="22" ry="5" fill="#0F172A" opacity="0.1" />
-                <path d="M-1 103 L-16 133" stroke="#7F1D1D" stroke-width="7.5" stroke-linecap="round" />
-                <path d="M9 103 L17 133" stroke="#991B1B" stroke-width="7.5" stroke-linecap="round" />
-                <path d="M5 104 L-8 66" stroke="#DC2626" stroke-width="18" stroke-linecap="round" />
-                <circle cx="-12" cy="46" r="14" fill="#FDE2C8" stroke="#E2B48D" stroke-width="1.5" />
-                <path d="M-26 43 C-24 30 -3 30 1 40 C-7 36 -17 37 -24 44 Z" fill="#1E293B" />
-                <circle cx="-5" cy="45" r="2" fill="#1E293B" />
-                <path d="M-8 52 Q-4 54 -1 51" fill="none" stroke="#1E293B" stroke-width="1.6" stroke-linecap="round" />
-                <path d="M-2 74 L24 91" stroke="#B91C1C" stroke-width="6.5" stroke-linecap="round" />
-                <circle cx="26" cy="92" r="4.8" fill="#FDE2C8" stroke="#B91C1C" stroke-width="1.2" />
-              </g>
-            </g>
-
-            <!-- ===== קבוצת הכחולים (צד ימין, מושכים ימינה) ===== -->
-            <g id="team-blue-group" class="team-characters team-characters--blue">
-              <!-- שחקן כחול 1 (קדמי קרוב למרכז) -->
-              <g transform="translate(606, 0)">
-                <ellipse cx="0" cy="135" rx="22" ry="5" fill="#0F172A" opacity="0.1" />
-                <path d="M1 103 L16 133" stroke="#1E3A8A" stroke-width="7.5" stroke-linecap="round" />
-                <path d="M-9 103 L-17 133" stroke="#1D4ED8" stroke-width="7.5" stroke-linecap="round" />
-                <path d="M-5 104 L8 66" stroke="#2563EB" stroke-width="18" stroke-linecap="round" />
-                <circle cx="12" cy="46" r="14" fill="#FDE2C8" stroke="#E2B48D" stroke-width="1.5" />
-                <path d="M26 43 C24 30 3 30 -1 40 C7 36 17 37 24 44 Z" fill="#1E293B" />
-                <circle cx="5" cy="45" r="2" fill="#1E293B" />
-                <path d="M8 52 Q4 54 1 51" fill="none" stroke="#1E293B" stroke-width="1.6" stroke-linecap="round" />
-                <path d="M2 74 L-24 91" stroke="#1D4ED8" stroke-width="6.5" stroke-linecap="round" />
-                <circle cx="-26" cy="92" r="4.8" fill="#FDE2C8" stroke="#1D4ED8" stroke-width="1.2" />
-              </g>
-
-              <!-- שחקן כחול 2 (אמצעי) -->
-              <g transform="translate(672, 0)">
-                <ellipse cx="0" cy="135" rx="22" ry="5" fill="#0F172A" opacity="0.1" />
-                <path d="M2 103 L17 133" stroke="#1E3A8A" stroke-width="7.5" stroke-linecap="round" />
-                <path d="M-8 103 L-15 133" stroke="#1D4ED8" stroke-width="7.5" stroke-linecap="round" />
-                <path d="M-4 104 L9 64" stroke="#3B82F6" stroke-width="18" stroke-linecap="round" />
-                <circle cx="13" cy="44" r="14" fill="#F4C7A1" stroke="#D39D73" stroke-width="1.5" />
-                <path d="M27 42 C26 28 4 28 0 39 C8 34 18 36 25 43 Z" fill="#451A03" />
-                <circle cx="27" cy="43" r="5" fill="#451A03" />
-                <circle cx="6" cy="43" r="2" fill="#1E293B" />
-                <path d="M9 50 Q5 52 2 49" fill="none" stroke="#1E293B" stroke-width="1.6" stroke-linecap="round" />
-                <path d="M3 73 L-22 91" stroke="#2563EB" stroke-width="6.5" stroke-linecap="round" />
-                <circle cx="-24" cy="92" r="4.8" fill="#F4C7A1" stroke="#2563EB" stroke-width="1.2" />
-              </g>
-
-              <!-- שחקן כחול 3 (אחורי ימני) -->
-              <g transform="translate(738, 0)">
-                <ellipse cx="0" cy="135" rx="22" ry="5" fill="#0F172A" opacity="0.1" />
-                <path d="M2 103 L18 133" stroke="#1E3A8A" stroke-width="7.5" stroke-linecap="round" />
-                <path d="M-8 103 L-14 133" stroke="#1D4ED8" stroke-width="7.5" stroke-linecap="round" />
-                <path d="M-4 104 L10 66" stroke="#2563EB" stroke-width="18" stroke-linecap="round" />
-                <circle cx="15" cy="46" r="14" fill="#FDE2C8" stroke="#E2B48D" stroke-width="1.5" />
-                <path d="M28 44 C28 31 7 29 2 38 C9 35 20 38 25 45 Z" fill="#334155" />
-                <circle cx="8" cy="45" r="2" fill="#1E293B" />
-                <path d="M11 52 Q7 54 4 51" fill="none" stroke="#1E293B" stroke-width="1.6" stroke-linecap="round" />
-                <path d="M4 74 L-22 91" stroke="#1D4ED8" stroke-width="6.5" stroke-linecap="round" />
-                <circle cx="-24" cy="92" r="4.8" fill="#FDE2C8" stroke="#1D4ED8" stroke-width="1.2" />
-              </g>
-            </g>
-
-            <!-- המטפחת האדומה במרכז החבל -->
-            <g id="center-scarf" class="center-scarf">
-              <!-- שתי לשוניות המטפחת -->
-              <path
-                d="M497 96 L484 128 L498 122 L500 97 Z"
-                fill="#DC2626"
-                stroke="#991B1B"
-                stroke-width="1.4"
-                stroke-linejoin="round"
-              />
-              <path
-                d="M503 96 L517 126 L502 121 L500 97 Z"
-                fill="#EF4444"
-                stroke="#991B1B"
-                stroke-width="1.4"
-                stroke-linejoin="round"
-              />
-              <!-- קשר המטפחת סביב החבל -->
-              <rect
-                x="492"
-                y="84"
-                width="16"
-                height="16"
-                rx="5"
-                fill="#DC2626"
-                stroke="#991B1B"
-                stroke-width="1.8"
-              />
-              <circle cx="500" cy="92" r="3" fill="#FCA5A5" opacity="0.7" />
-            </g>
-          </g>
-        </svg>
+        <!-- הדמויות, החבל והמטפחת האדומה נעים יחד לפי הניקוד -->
+        <div id="tug-movable-group" class="tug-movable-group">
+          <img
+            id="tug-students-img"
+            src="./assets/tug-of-war-students.jpg"
+            alt="תלמידי תיכון בחולצות אדומות מול תלמידי תיכון בחולצות כחולות מושכים בחבל עם מטפחת אדומה במרכז"
+            class="tug-students-img"
+            draggable="false"
+          />
+        </div>
       </div>
     </section>
 
@@ -395,7 +216,7 @@
 
         <!-- מסגרת טקסט שאלת הבגרות (מוצגת בשאלות עם קטע בגרות / משפט לסימון) -->
         <div id="question-passage-wrap" class="passage-box hidden">
-          <div class="passage-label">קטע שאלת הבגרות:</div>
+          <div id="question-passage-label" class="passage-label">קטע שאלת הבגרות:</div>
           <p id="question-passage" class="passage-text"></p>
 
           <!-- מקרא הסימונים החזותיים (נחשף יחד עם הסימון) -->

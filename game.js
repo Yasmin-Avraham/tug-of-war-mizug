@@ -51,8 +51,7 @@
     turnTeamName: document.getElementById("turn-team-name"),
 
     tugMovableGroup: document.getElementById("tug-movable-group"),
-    teamBlueGroup: document.getElementById("team-blue-group"),
-    teamRedGroup: document.getElementById("team-red-group"),
+    tugStudentsImg: document.getElementById("tug-students-img"),
 
     difficultyView: document.getElementById("difficulty-view"),
     difficultyTurnBadge: document.getElementById("difficulty-turn-badge"),
@@ -67,6 +66,7 @@
     btnBackToLevels: document.getElementById("btn-back-to-levels"),
 
     passageWrap: document.getElementById("question-passage-wrap"),
+    passageLabel: document.getElementById("question-passage-label"),
     passageText: document.getElementById("question-passage"),
     annotationLegend: document.getElementById("annotation-legend"),
     legendMarker1: document.getElementById("legend-marker1"),
@@ -164,26 +164,26 @@
   }
 
   function updateRopePosition(scoringTeam = null) {
-    let offsetX = 0;
+    let offsetPct = 0;
 
     if (state.winner === "blue") {
-      offsetX = 220;
+      offsetPct = 24;
     } else if (state.winner === "red") {
-      offsetX = -220;
+      offsetPct = -24;
     } else {
       const diff = state.scores.blue - state.scores.red;
-      offsetX = Math.max(-185, Math.min(185, diff * 21));
+      offsetPct = Math.max(-20, Math.min(20, diff * 2.2));
     }
 
-    dom.tugMovableGroup.style.transform = `translateX(${offsetX}px)`;
+    dom.tugMovableGroup.style.transform = `translateX(${offsetPct}%)`;
 
-    if (scoringTeam) {
-      const groupEl =
-        scoringTeam === "blue" ? dom.teamBlueGroup : dom.teamRedGroup;
-      groupEl.classList.remove("heave-pull");
-      void groupEl.getBoundingClientRect();
-      groupEl.classList.add("heave-pull");
-      setTimeout(() => groupEl.classList.remove("heave-pull"), 600);
+    if (scoringTeam && dom.tugStudentsImg) {
+      const cls =
+        scoringTeam === "blue" ? "heave-pull-blue" : "heave-pull-red";
+      dom.tugStudentsImg.classList.remove("heave-pull-blue", "heave-pull-red");
+      void dom.tugStudentsImg.getBoundingClientRect();
+      dom.tugStudentsImg.classList.add(cls);
+      setTimeout(() => dom.tugStudentsImg.classList.remove(cls), 620);
     }
   }
 
@@ -290,6 +290,9 @@
     // קטע שאלת הבגרות (אם קיים בשאלה)
     if (round.question.passage) {
       dom.passageWrap.classList.remove("hidden");
+      dom.passageLabel.textContent = round.question.examTag
+        ? `קטע שאלת הבגרות · ${round.question.examTag}`
+        : "קטע שאלת הבגרות:";
       renderPassageText(round.question.passage, null);
     } else {
       dom.passageWrap.classList.add("hidden");

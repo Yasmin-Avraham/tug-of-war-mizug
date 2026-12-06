@@ -343,52 +343,165 @@ body {
   font-weight: 800;
 }
 
-/* במת SVG */
-.svg-stage {
+/* במת משוך בחבל עם איור ריאליסטי נע */
+.tug-stage {
+  position: relative;
+  direction: ltr;
   width: 100%;
+  height: clamp(170px, 19vw, 220px);
   overflow: hidden;
-  border-radius: 14px;
-  border: 1.5px solid #e2e8f0;
-  background: #f8fafc;
+  border-radius: 16px;
+  border: 1.5px solid #dbe4ef;
+  background: linear-gradient(180deg, #ffffff 0%, #ffffff 80%, #edf4ee 80%, #e1ece3 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 26px;
 }
 
-.tug-svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 175px;
+.tug-ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 36px;
+  display: grid;
+  grid-template-columns: 22% 56% 22%;
+  border-top: 2px solid #cbd9ce;
+  z-index: 1;
+}
+
+.tug-zone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  direction: rtl;
+}
+
+.tug-zone--red {
+  background: rgba(254, 226, 226, 0.72);
+}
+
+.tug-zone--blue {
+  background: rgba(219, 234, 254, 0.72);
+}
+
+.tug-zone-label {
+  font-size: clamp(0.8rem, 1.05vw, 0.95rem);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.tug-zone--red .tug-zone-label {
+  color: var(--red-dark);
+}
+
+.tug-zone--blue .tug-zone-label {
+  color: var(--blue-dark);
+}
+
+.tug-center-badge {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 9999px;
+  padding: 1px 14px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.tug-line {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.tug-line--center {
+  top: 10px;
+  bottom: 34px;
+  left: 50%;
+  border-left: 2.5px dashed #94a3b8;
+  transform: translateX(-50%);
+}
+
+.tug-line--red {
+  bottom: 0;
+  height: 52px;
+  left: 22%;
+  border-left: 3px dashed rgba(220, 38, 38, 0.72);
+}
+
+.tug-line--red::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: -6.5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background-color: var(--red-main);
+}
+
+.tug-line--blue {
+  bottom: 0;
+  height: 52px;
+  right: 22%;
+  border-right: 3px dashed rgba(37, 99, 235, 0.72);
+}
+
+.tug-line--blue::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  right: -6.5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background-color: var(--blue-main);
 }
 
 .tug-movable-group {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
   transition: transform 0.85s cubic-bezier(0.34, 1.4, 0.64, 1);
   will-change: transform;
 }
 
-.team-characters {
-  transform-box: fill-box;
+.tug-students-img {
+  display: block;
+  height: clamp(132px, 15.5vw, 184px);
+  width: auto;
+  max-width: 78%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  user-select: none;
   transform-origin: center bottom;
 }
 
-.team-characters--blue.heave-pull {
-  animation: heaveRight 0.55s ease-in-out;
+.tug-students-img.heave-pull-blue {
+  animation: tugHeaveRight 0.58s ease-in-out;
 }
 
-.team-characters--red.heave-pull {
-  animation: heaveLeft 0.55s ease-in-out;
+.tug-students-img.heave-pull-red {
+  animation: tugHeaveLeft 0.58s ease-in-out;
 }
 
-@keyframes heaveRight {
-  0% { transform: rotate(0deg) translateX(0); }
-  35% { transform: rotate(4deg) translateX(6px); }
-  70% { transform: rotate(-1.5deg) translateX(2px); }
-  100% { transform: rotate(0deg) translateX(0); }
+@keyframes tugHeaveRight {
+  0% { transform: translateX(0) rotate(0deg); }
+  35% { transform: translateX(10px) rotate(1.4deg); }
+  70% { transform: translateX(-2px) rotate(-0.5deg); }
+  100% { transform: translateX(0) rotate(0deg); }
 }
 
-@keyframes heaveLeft {
-  0% { transform: rotate(0deg) translateX(0); }
-  35% { transform: rotate(-4deg) translateX(-6px); }
-  70% { transform: rotate(1.5deg) translateX(-2px); }
-  100% { transform: rotate(0deg) translateX(0); }
+@keyframes tugHeaveLeft {
+  0% { transform: translateX(0) rotate(0deg); }
+  35% { transform: translateX(-10px) rotate(-1.4deg); }
+  70% { transform: translateX(2px) rotate(0.5deg); }
+  100% { transform: translateX(0) rotate(0deg); }
 }
 
 /* ---------- אזור המשחק המרכזי ---------- */
@@ -1054,8 +1167,8 @@ body {
     transition: none;
   }
 
-  .team-characters--blue.heave-pull,
-  .team-characters--red.heave-pull {
+  .tug-students-img.heave-pull-blue,
+  .tug-students-img.heave-pull-red {
     animation: none;
   }
 }
