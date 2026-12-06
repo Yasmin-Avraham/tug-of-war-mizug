@@ -467,6 +467,7 @@ body {
   display: flex;
   align-items: flex-end;
   justify-content: center;
+  mix-blend-mode: multiply;
   transition: transform 0.85s cubic-bezier(0.34, 1.4, 0.64, 1);
   will-change: transform;
 }
@@ -477,7 +478,6 @@ body {
   width: auto;
   max-width: 78%;
   object-fit: contain;
-  mix-blend-mode: multiply;
   user-select: none;
   transform-origin: center bottom;
 }
